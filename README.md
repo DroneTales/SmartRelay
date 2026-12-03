@@ -1,6 +1,6 @@
 # Smart Relay for Apple Home
 
-Here you will find the firmware and schematic for a smart relay compatible with Apple Home. For any questions, feel free to contact me on my [Telegram channel](t.me/drone_tales).
+Here you will find the firmware and schematic for a smart relay compatible with Apple Home. For any questions, feel free to contact me on my [Telegram channel](https://t.me/drone_tales).
 
 **Components used**
 
