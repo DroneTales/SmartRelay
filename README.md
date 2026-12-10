@@ -12,6 +12,8 @@ supply and the load, and the only way to switch it is the Home app — there is 
 Firmware, schematic and board layout are in this repository. Questions are welcome in my
 [Telegram channel](https://t.me/drone_tales).
 
+<img width="1280" height="640" alt="Smart Relay for Apple Home" src=".github/social-preview.png" />
+
 > **Safety first.** This device switches mains voltage. Work with the breaker off, never touch the board while it is
 > connected to 220 V, and put the finished device in a proper enclosure. The 220 V terminals and the low-voltage side
 > share one PCB, so keep the mains wiring away from the ESP32, the service button and the LED wiring. If you are not
