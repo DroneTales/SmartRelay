@@ -55,6 +55,10 @@ Firmware, schematic and board layout are in this repository. Questions are welco
 - Zigbee Mode: Disabled
 - Programmer: Esptool
 
+### Videos
+
+1. [Apple Home: A Smart Relay for a Smart Home — Simple and Cheap](https://youtu.be/vQ_4E_zfgw4) — the complete build: an ESP32-C3, HomeSpan and a 5 V relay module in the mains line, from the schematic and the service button to pairing in the Home app. Russian audio, no English subtitles.
+
 ## Features
 
 - Native HomeKit light over Wi-Fi (HAP), paired directly with Apple Home: on/off, scenes, automations, Siri.
