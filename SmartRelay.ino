@@ -10,13 +10,22 @@
 //   - Flash Mode: QIO
 //   - Flash Size: 4MB (32Mb)
 //   - JTAG Adapter: Disabled
-//   - Partition Scheme: Huge APP (3MB No OTA/1MB SPIFFS)
+//   - Partition Scheme: No FS 4MB (2MB APP x2)
 //   - Upload Speed: 921600
 //   - Zigbee Mode: Disabled
 //   - Programmer: Esptool
 // ===============================================================
 
 #include <HomeSpan.h>
+#include <SpanRollback.h>
+
+
+/**************************************************************************************/
+/*                                  Firmware version                                  */
+
+const char* const FIRMWARE_VERSION = "1.0.4.0";
+
+/**************************************************************************************/
 
 
 /**************************************************************************************/
@@ -53,6 +62,17 @@ struct LampRelay : Service::LightBulb
 
 
 /**************************************************************************************/
+/*                                OTA helper functions                                */
+
+void MarkOtaValid()
+{
+    homeSpan.markSketchOK();
+}
+
+/**************************************************************************************/
+
+
+/**************************************************************************************/
 /*                                 Arduino  rountines                                 */
 
 // Arduino initialization routine.
@@ -74,6 +94,9 @@ void setup()
     homeSpan.setControlPin(CONTROL_PIN);
     homeSpan.setStatusPin(STATUS_LED_PIN);
     homeSpan.setPairingCode("63005322");
+    homeSpan.setSketchVersion(FIRMWARE_VERSION);
+    homeSpan.setPollingCallback(MarkOtaValid);
+    homeSpan.enableOTA();
     homeSpan.begin(Category::Lighting, "DroneTales Lamp Switch");
 
     // Build device's serial number.
@@ -87,7 +110,7 @@ void setup()
     new Characteristic::Manufacturer("DroneTales");
     new Characteristic::SerialNumber(Sn);
     new Characteristic::Model("DroneTales Lamp Switch");
-    new Characteristic::FirmwareRevision("1.0.0.0");
+    new Characteristic::FirmwareRevision(FIRMWARE_VERSION);
     new LampRelay(); 
 }
 
