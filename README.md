@@ -160,6 +160,9 @@ Bump the constant whenever the firmware changes.
 - `setup()` — pins, HomeSpan configuration (control pin, status pin, pairing code, sketch version, OTA), then the
   accessory description: `AccessoryInformation` with the model and a serial number derived from the eFuse MAC, and
   the lamp service.
+- `homeSpan.begin(...)` — `Category::Lighting`, the HomeKit name `DroneTales Lamp Switch`, and the host name base
+  `LampSwitch`. HomeSpan appends the 12 hex digits of the accessory ID, so the device answers as
+  `LampSwitch-<12 hex>.local` on the network while the Home app still shows `DroneTales Lamp Switch`.
 - `loop()` — `homeSpan.poll()`.
 
 ### Flashing
@@ -194,7 +197,8 @@ current firmware keeps running.
 #### Updating over Wi-Fi
 
 1. Power the relay and make sure it is connected to the same network as your computer.
-2. In the Arduino IDE, open **Tools → Port** and select the device's **network port**. It appears after the device
+2. In the Arduino IDE, open **Tools → Port** and select the device's **network port** — it is named
+   `LampSwitch-<12 hex>`, the same name the serial log prints on the `HostName:` line. It appears after the device
    joins Wi-Fi; it is not a serial port.
 3. Upload the sketch. On the first OTA upload the IDE asks for the OTA password: **`homespan-ota`**. The IDE keeps the
    password in memory for the rest of the session.
@@ -286,6 +290,9 @@ status at boot.
 - OTA is enabled; the partition scheme is `No FS 4MB (2MB APP x2)`. The first installation and any partition-scheme
   change are done over USB. The default OTA password is `homespan-ota`.
 - The pairing code is fixed in the sketch (`homeSpan.setPairingCode("63005322")`).
+- The network name is `LampSwitch-<12 hex>.local`: `LampSwitch` is the host name base passed to `homeSpan.begin()`,
+  and HomeSpan appends the accessory ID, so several relays can share one network without colliding. The HomeKit name
+  stays `DroneTales Lamp Switch`.
 - The button on the case is a service button. It never switches the load; the Home app is the only controller.
 - The onboard LED on the ESP32-C3 SuperMini is connected between GPIO8 and + through a resistor, so it is active-low
   and hidden inside the case. The service-button LED is driven through Q1 and switched on its minus side, so it is
@@ -306,7 +313,7 @@ status at boot.
 | The onboard status LED is inverted | Expected: the ESP32-C3 SuperMini LED on GPIO8 is active-low. Watch the service-button LED instead. |
 | The board does not boot and stays in download mode | The service button (GPIO9) is held at power-up. Release it and press RESET. |
 | USB upload fails | Hold **BOOT**, press and release **RESET**, release **BOOT**, then upload again. |
-| No OTA network port in the Arduino IDE | The device must be connected to Wi-Fi and on the same subnet as the computer; wait a minute and check the serial log for `Starting OTA Server`. |
+| No OTA network port in the Arduino IDE | The device must be connected to Wi-Fi and on the same subnet as the computer; wait a minute and check the serial log for `Starting OTA Server` and the `HostName:` line (`LampSwitch-<12 hex>.local`). |
 | OTA upload fails with an authentication error | Use the OTA password (default `homespan-ota`); if it was changed, use the new password, or connect USB and set a new one with the CLI `O` command. |
 | OTA upload is rejected or the device rolls back | The new sketch must be a HomeSpan sketch and must call `homeSpan.enableOTA()`; check that the partition scheme includes OTA. |
 | OTA sketch does not fit | The OTA app partition is 2 MB; the current firmware uses about 74% of it. |
